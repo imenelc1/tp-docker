@@ -295,18 +295,4 @@ identifiants du fichier Compose. Il facilite la modification des
 paramètres sans toucher à la configuration des services. Il ne faut pas
 publier `.env` sur GitHub.
 
-------------------------------------------------------------------------
 
-## Bonus --- Améliorations de sécurité et de supervision
-
-Trois améliorations ont été ajoutées au projet de synthèse :
-
-1.  **`.dockerignore`** : exclut du contexte de construction les
-    fichiers inutiles, comme les environnements virtuels, les fichiers
-    temporaires et les secrets.
-2.  **Utilisateur non root** : l'API s'exécute avec un utilisateur dédié
-    (`appuser`) plutôt qu'avec les privilèges root, ce qui améliore la
-    sécurité du conteneur.
-3.  **Healthcheck de l'API** : Docker vérifie périodiquement l'état de
-    l'API en interrogeant son endpoint `/health`. Le conteneur est
-    marqué `healthy` si le contrôle réussit.
